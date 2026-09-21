@@ -24,7 +24,7 @@ export const CartItem = React.memo(function CartItem({ item, currencyCode, onUpd
   return (
     <View style={[styles.container, { borderBottomColor: colors.icon + "30" }]}>
       <Image
-        source={{ uri: thumbnail || "https://via.placeholder.com/80" }}
+        source={{ uri: thumbnail || "https://placeholder.photo/80" }}
         style={[styles.image, { backgroundColor: colors.imagePlaceholder }]}
         contentFit="cover"
       />

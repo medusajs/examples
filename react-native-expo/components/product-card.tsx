@@ -37,7 +37,7 @@ export const ProductCard = React.memo(function ProductCard({ product }: ProductC
       activeOpacity={0.7}
     >
       <Image
-        source={{ uri: thumbnail || "https://via.placeholder.com/200" }}
+        source={{ uri: thumbnail || "https://placeholder.photo/200" }}
         style={[styles.image, { backgroundColor: colors.imagePlaceholder }]}
         contentFit="cover"
       />
