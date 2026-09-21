@@ -129,7 +129,7 @@ export default function OrderConfirmationScreen() {
               ]}
             >
               <Image
-                source={{ uri: item.thumbnail || 'https://via.placeholder.com/60' }}
+                source={{ uri: item.thumbnail || 'https://placeholder.photo/60' }}
                 style={[styles.itemImage, { backgroundColor: colors.imagePlaceholder }]}
                 contentFit="cover"
               />
