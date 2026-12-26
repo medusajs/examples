@@ -15,6 +15,9 @@ module.exports = defineConfig({
   },
   modules: [
     {
+      resolve: "./src/modules/safe-retry",
+    },
+    {
       resolve: "./src/modules/agentic-commerce",
       options: {
         signatureKey: process.env.AGENTIC_COMMERCE_SIGNATURE_KEY || "supersecret",

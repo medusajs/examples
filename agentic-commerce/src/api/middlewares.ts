@@ -3,6 +3,7 @@ import {
   validateAndTransformBody,
   errorHandler,
 } from "@medusajs/framework/http";
+import { safeRetry } from "./middlewares/safe-retry";
 import { validateAgenticRequest } from "./middlewares/validate-agentic-request";
 import { PostCreateSessionSchema } from "./checkout_sessions/route";
 import { PostCompleteSessionSchema } from "./checkout_sessions/[id]/complete/route";
@@ -31,7 +32,8 @@ export default defineMiddlewares({
     {
       matcher: "/checkout_sessions*",
       middlewares: [
-        validateAgenticRequest
+        validateAgenticRequest,
+        safeRetry({ required: true })
       ]
     },
     {
