@@ -15,7 +15,7 @@ This example targets the published ACP `2026-04-17` Agentic Checkout and webhook
 |---|---|---|
 | Product-feed generation | Example implementation | `sendProductFeed` only logs the generated feed. Implement authenticated transport and delivery monitoring. |
 | Checkout session routes | Example implementation | Authentication is intentionally disabled in the sample middleware. Enable and test it before deployment. |
-| POST idempotency | Partial | Routes pass the key to workflow context, but production deployments must enforce required, replay, in-flight, and payload-conflict behavior. |
+| POST idempotency | Implemented | The `safeRetry` middleware enforces required keys, replay, in-flight, and payload-conflict behavior. Answers are kept in Postgres for 24 hours. If the server stops mid-request, the key answers `409` for five minutes and then runs again. |
 | Delegated payment | Stripe example | Validate provider eligibility, failure recovery, reconciliation, and safe logging for your deployment. |
 | Order webhooks | Schema-aligned payload example | Event names, order statuses, adjustments, and signing follow `2026-04-17`; webhook delivery remains merchant-supplied. |
 
@@ -24,7 +24,7 @@ This compatibility statement describes the example's implementation surface. It 
 Before using this example in production:
 
 - enable and test bearer authentication;
-- enforce the ACP version and required idempotency behavior;
+- enforce the ACP version;
 - implement product-feed and webhook transport, retry, and monitoring;
 - store signing secrets securely and rotate them through an approved process;
 - validate checkout, payment, order, refund, and fulfillment scenarios for your business;
@@ -90,6 +90,7 @@ If you have an existing Medusa application, copy the following directories and f
 - `src/api`
 - `src/jobs`
 - `src/modules/agentic-commerce`
+- `src/modules/safe-retry`
 - `src/subscribers`
 - `src/workflows`
 
@@ -99,6 +100,9 @@ Then, add the Agentic Commerce Module to `medusa-config.ts` with the Stripe Prov
 module.exports = defineConfig({
   // ...
   modules: [
+    {
+      resolve: "./src/modules/safe-retry",
+    },
     {
       resolve: "./src/modules/agentic-commerce",
       options: {
@@ -134,6 +138,12 @@ Where:
 
 - `STRIPE_API_KEY` is the Secret API key from your Stripe account.
 - `AGENTIC_COMMERCE_SIGNATURE_KEY` is the signature key from OpenAI.
+
+Run the migrations, which create the table for idempotency keys:
+
+```bash
+npx medusa db:migrate
+```
 
 Start the Medusa application:
 
